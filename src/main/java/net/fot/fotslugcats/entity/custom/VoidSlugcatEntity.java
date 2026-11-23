@@ -1,7 +1,9 @@
 package net.fot.fotslugcats.entity.custom;
 
 import net.fot.fotslugcats.entity.SlugcatState;
+import net.fot.fotslugcats.item.ModItems;
 import net.fot.fotslugcats.sound.ModSounds;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -13,6 +15,7 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
@@ -86,6 +89,11 @@ public class VoidSlugcatEntity extends HunterSlugcatEntity {
         }
 
         this.entityData.set(DATA_FLAGS_ID, b0);
+    }
+
+    @Override
+    protected void dropCustomDeathLoot(ServerLevel serverLevel, DamageSource source, boolean recentlyHitIn) {
+        this.spawnAtLocation(new ItemStack(ModItems.VOIDCLUMP.get()));
     }
 
     /* SOUNDS */

@@ -251,6 +251,7 @@ public class VoidModel<T extends VoidSlugcatEntity> extends HierarchicalModel<T>
 		this.applyHeadRotation(netHeadYaw, headPitch);
 
 		this.animateWalk(VoidAnimations.walking, limbSwing, limbSwingAmount, 2f, 1f);
+		this.animate(entity.sitAnimationState, VoidAnimations.loaf, ageInTicks, 1f);
 		this.animate(entity.idleAnimationState, VoidAnimations.idle, ageInTicks, 1f);
 	}
 

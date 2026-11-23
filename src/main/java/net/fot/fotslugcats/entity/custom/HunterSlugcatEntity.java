@@ -19,7 +19,7 @@ public class HunterSlugcatEntity extends SlugcatEntity {
 
     @Override
     protected void dropCustomDeathLoot(ServerLevel serverLevel, DamageSource source, boolean recentlyHitIn) {
-        this.spawnAtLocation(new ItemStack(Items.ROTTEN_FLESH));
+        this.spawnAtLocation(new ItemStack(ModItems.ROTCLUMP.get()));
     }
 
     @Override

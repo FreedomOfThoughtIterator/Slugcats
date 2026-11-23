@@ -36,6 +36,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.GENETICALLYMODIFIEDGRASS);
                         output.accept(ModBlocks.GENETICALLYMODIFIEDWEEDS);
                         output.accept(ModItems.DATAPEARL);
+                        output.accept(ModItems.ROTCLUMP);
+                        output.accept(ModItems.VOIDCLUMP);
                         output.accept(ModBlocks.POLE);
                         output.accept(ModBlocks.POLECORNER);
                         output.accept(ModBlocks.POLECORNERJUNC);

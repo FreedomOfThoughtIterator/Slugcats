@@ -60,6 +60,7 @@ public class SlugcatEntity extends TamableAnimal implements RangedAttackMob {
     private static final int EAT_ANIMATION_TICKS = 40;
     private int eatAnimationTick;
     private EatCropGoal eatCropGoal;
+    public NearestAttackableTargetGoal nearestAnimal;
 
     /* ASB (Advanced Slugcat Behaviours) variables and methods */
     public static final EntityDataAccessor<Integer> INTERNALTICKTIMER =
@@ -146,11 +147,7 @@ public class SlugcatEntity extends TamableAnimal implements RangedAttackMob {
 
     @Override
     protected void registerGoals() {
-        this.eatCropGoal = new EatCropGoal(this);
-        this.goalSelector.addGoal(2, new SitWhenOrderedToGoal(this));
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2, true));
-        this.targetSelector.addGoal(1, this.eatCropGoal);
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Animal.class, true, true) {
+        this.nearestAnimal = new NearestAttackableTargetGoal(this, Animal.class, true, true) {
             @Override
             public boolean canUse() {
                 LivingEntity checkTarget = this.mob.level().getNearestEntity(this.mob.level().getEntitiesOfClass(this.targetType, this.getTargetSearchArea(this.getFollowDistance()), (p_148152_) -> true), this.targetConditions, this.mob, this.mob.getX(), this.mob.getEyeY(), this.mob.getZ());
@@ -170,7 +167,12 @@ public class SlugcatEntity extends TamableAnimal implements RangedAttackMob {
                 }
                 return super.canUse();
             }
-        });
+        };
+        this.eatCropGoal = new EatCropGoal(this);
+        this.goalSelector.addGoal(2, new SitWhenOrderedToGoal(this));
+        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2, true));
+        this.targetSelector.addGoal(1, this.eatCropGoal);
+        this.targetSelector.addGoal(2, nearestAnimal);
         this.goalSelector.addGoal(1, new BreedGoal(this, 1.0));
         this.targetSelector.addGoal(2, new HurtByTargetGoal(this).setAlertOthers());
         this.goalSelector.addGoal(2, new TemptGoal(this, 1.2, Ingredient.of(ModItems.BLUEFRUIT.get()), false));
@@ -196,7 +198,6 @@ public class SlugcatEntity extends TamableAnimal implements RangedAttackMob {
         if (this.level().isClientSide) {
             this.eatAnimationTick = Math.max(0, this.eatAnimationTick - 1);
         }
-
         super.aiStep();
     }
 
@@ -264,6 +265,18 @@ public class SlugcatEntity extends TamableAnimal implements RangedAttackMob {
                     float f = foodProperties != null ? foodProperties.nutrition() : 1.0F;
                     this.heal(2.0F * f);
                     return InteractionResult.sidedSuccess(this.level().isClientSide());
+                } else {
+                    InteractionResult interactionresult = super.mobInteract(player, hand);
+                    System.out.println("Consumes Action? - " + !interactionresult.consumesAction());
+                    if (!interactionresult.consumesAction() && this.isOwnedBy(player)) {
+                        this.setOrderedToSit(!this.isOrderedToSit());
+                        this.jumping = false;
+                        this.navigation.stop();
+                        this.setTarget((LivingEntity)null);
+                        return InteractionResult.SUCCESS_NO_ITEM_USED;
+                    } else {
+                        return interactionresult;
+                    }
                 }
             } else if (this.isFood(itemStack)) {
                 itemStack.consume(1, player);
@@ -324,7 +337,8 @@ public class SlugcatEntity extends TamableAnimal implements RangedAttackMob {
         }
         if(this.isInSittingPose()) {
             this.sitAnimationState.start(this.tickCount);
-
+        } else {
+            this.sitAnimationState.stop();
         }
     }
 

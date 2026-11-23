@@ -23,6 +23,14 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(FoTSlugcats.MOD_ID);
 
+    public static final DeferredItem<Item> ROTCLUMP = ITEMS.register("mysterious_clump",
+            () -> new Item(new Item.Properties().fireResistant().rarity(Rarity.RARE))
+    );
+
+    public static final DeferredItem<Item> VOIDCLUMP = ITEMS.register("void_clump",
+            () -> new Item(new Item.Properties().fireResistant().rarity(Rarity.RARE))
+    );
+
     public static final DeferredItem<Item> BLUEFRUIT = ITEMS.register("bluefruit",
             () -> new ItemNameBlockItem(ModBlocks.BLUEFRUIT_VINE.get(), new Item.Properties().food((new FoodProperties.Builder()).nutrition(4).saturationModifier(2f).build()))
     );

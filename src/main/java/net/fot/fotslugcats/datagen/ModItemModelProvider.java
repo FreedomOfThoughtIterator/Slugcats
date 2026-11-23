@@ -15,6 +15,9 @@ public class ModItemModelProvider extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
+        basicItem(ModItems.ROTCLUMP.get());
+        basicItem(ModItems.VOIDCLUMP.get());
+
         basicItem(ModItems.BLUEFRUIT.get());
         basicItem(ModItems.FREEDOMFRUIT.get());
         basicItem(ModItems.PEBBLEFRUIT.get());

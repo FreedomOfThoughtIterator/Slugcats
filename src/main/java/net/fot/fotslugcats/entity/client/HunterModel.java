@@ -16,6 +16,7 @@ import net.minecraft.util.Mth;
 public class HunterModel<T extends HunterSlugcatEntity> extends HierarchicalModel<T> {
 	// This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FoTSlugcats.MOD_ID, "hunter"), "main");
+	private final ModelPart root;
 	private final ModelPart bdoywhole;
 	private final ModelPart headbone;
 	private final ModelPart head2;
@@ -46,7 +47,8 @@ public class HunterModel<T extends HunterSlugcatEntity> extends HierarchicalMode
 	private final ModelPart tail4;
 
 	public HunterModel(ModelPart root) {
-		this.bdoywhole = root.getChild("bdoywhole");
+		this.root = root.getChild("root");
+		this.bdoywhole = this.root.getChild("bdoywhole");
 		this.headbone = this.bdoywhole.getChild("headbone");
 		this.head2 = this.headbone.getChild("head2");
 		this.leftear = this.head2.getChild("leftear");
@@ -80,12 +82,14 @@ public class HunterModel<T extends HunterSlugcatEntity> extends HierarchicalMode
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition bdoywhole = partdefinition.addOrReplaceChild("bdoywhole", CubeListBuilder.create(), PartPose.offset(0.0F, 0.5362F, 0.8768F));
+		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
 
-		PartDefinition headbone = bdoywhole.addOrReplaceChild("headbone", CubeListBuilder.create(), PartPose.offset(0.0F, -16.3362F, -0.8768F));
+		PartDefinition bdoywhole = root.addOrReplaceChild("bdoywhole", CubeListBuilder.create(), PartPose.offset(0.0F, -23.4638F, 0.8768F));
+
+		PartDefinition headbone = bdoywhole.addOrReplaceChild("headbone", CubeListBuilder.create(), PartPose.offset(0.0F, 14.6638F, -0.8768F));
 
 		PartDefinition head2 = headbone.addOrReplaceChild("head2", CubeListBuilder.create().texOffs(41, 24).addBox(-5.0F, -9.9914F, -6.3695F, 10.0F, 10.0F, 10.0F, new CubeDeformation(0.0F))
-				.texOffs(84, 102).addBox(-2.0F, -0.9914F, -8.1695F, 4.0F, 1.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 1.0F, -0.5F, 0.2269F, 0.0F, 0.2182F));
+				.texOffs(84, 102).addBox(-2.0F, -0.9914F, -8.1695F, 4.0F, 1.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -30.0F, -0.5F, 0.2269F, 0.0F, 0.2182F));
 
 		PartDefinition chest_r1 = head2.addOrReplaceChild("chest_r1", CubeListBuilder.create().texOffs(82, 38).addBox(-1.0F, -0.5F, -1.0F, 3.0F, 1.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-2.15F, -1.9914F, -7.1695F, -0.5149F, 0.0F, 1.5708F));
 
@@ -210,6 +214,7 @@ public class HunterModel<T extends HunterSlugcatEntity> extends HierarchicalMode
 		this.applyHeadRotation(netHeadYaw, headPitch);
 
 		this.animateWalk(HunterAnimations.walking2, limbSwing, limbSwingAmount, 2f, 1f);
+		this.animate(entity.sitAnimationState, HunterAnimations.loaf, ageInTicks, 1f);
 		this.animate(entity.idleAnimationState, HunterAnimations.idle, ageInTicks, 1f);
 	}
 
@@ -217,17 +222,17 @@ public class HunterModel<T extends HunterSlugcatEntity> extends HierarchicalMode
 		headYaw = Mth.clamp(headYaw, -30f, 30f);
 		headPitch = Mth.clamp(headPitch, -25f, 45f);
 
-		this.headbone.yRot = headYaw * ((float)Mth.PI / 180f);
-		this.headbone.xRot = headPitch * ((float)Mth.PI / 180f);
+		this.head2.yRot = headYaw * ((float)Mth.PI / 180f);
+		this.head2.xRot = headPitch * ((float)Mth.PI / 180f);
 	}
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-		bdoywhole.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
+		root.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
 	}
 
 	@Override
 	public ModelPart root() {
-		return bdoywhole;
+		return root;
 	}
 }
