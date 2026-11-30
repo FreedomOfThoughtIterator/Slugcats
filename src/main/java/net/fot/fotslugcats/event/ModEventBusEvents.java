@@ -26,6 +26,7 @@ import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
             event.registerLayerDefinition(SlugcatModel.LAYER_LOCATION, SlugcatModel::createBodyLayer);
             event.registerLayerDefinition(SlugpupModel.LAYER_LOCATION, SlugpupModel::createBodyLayer);
             event.registerLayerDefinition(HunterModel.LAYER_LOCATION, HunterModel::createBodyLayer);
+            event.registerLayerDefinition(RebarSpear.LAYER_LOCATION, RebarSpear::createBodyLayer);
         }
 
         @SubscribeEvent

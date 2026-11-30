@@ -36,13 +36,11 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -50,6 +48,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 import java.util.function.Supplier;
 
+@SuppressWarnings("unchecked")
 @EventBusSubscriber
 public class SlugcatEntity extends TamableAnimal implements RangedAttackMob {
 
@@ -63,7 +62,7 @@ public class SlugcatEntity extends TamableAnimal implements RangedAttackMob {
     public NearestAttackableTargetGoal nearestAnimal;
 
     /* ASB (Advanced Slugcat Behaviours) variables and methods */
-    public static final EntityDataAccessor<Integer> INTERNALTICKTIMER =
+    public static final EntityDataAccessor<Integer> INTERNAL_TICK_TIMER =
             SynchedEntityData.defineId(SlugcatEntity.class, EntityDataSerializers.INT);
     public static final EntityDataAccessor<Integer> HUNGER =
             SynchedEntityData.defineId(SlugcatEntity.class, EntityDataSerializers.INT);
@@ -71,7 +70,7 @@ public class SlugcatEntity extends TamableAnimal implements RangedAttackMob {
     public SlugcatState state = SlugcatState.NORMAL;
 
     private int getInternalTickTimer() {
-        return this.entityData.get(INTERNALTICKTIMER);
+        return this.entityData.get(INTERNAL_TICK_TIMER);
     }
 
     private int getHunger() {
@@ -83,7 +82,7 @@ public class SlugcatEntity extends TamableAnimal implements RangedAttackMob {
     }
 
     private void incrementInternalTickTimer() {
-        this.entityData.set(INTERNALTICKTIMER, getInternalTickTimer() + 1);
+        this.entityData.set(INTERNAL_TICK_TIMER, getInternalTickTimer() + 1);
     }
 
     private void decrementHunger() {
@@ -91,7 +90,7 @@ public class SlugcatEntity extends TamableAnimal implements RangedAttackMob {
     }
 
     private void setInternalTickTimer(Integer value) {
-        this.entityData.set(INTERNALTICKTIMER, value);
+        this.entityData.set(INTERNAL_TICK_TIMER, value);
     }
 
     private void setHunger(Integer value) {
@@ -105,9 +104,6 @@ public class SlugcatEntity extends TamableAnimal implements RangedAttackMob {
         int hungerIncrement = 1;
 
         if (source instanceof SlugcatEntity slugcat) {
-            System.out.println("Slugcat killed " + entity);
-            System.out.println("Slugcat " + slugcat);
-            System.out.println(slugcat.getHunger());
             if (entity instanceof Animal) {
                 switch (entity) {
                     case Cow cow -> hungerIncrement = 6;
@@ -142,7 +138,7 @@ public class SlugcatEntity extends TamableAnimal implements RangedAttackMob {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(INTERNALTICKTIMER, 0).define(HUNGER, 20);
+        builder.define(INTERNAL_TICK_TIMER, 0).define(HUNGER, 20);
     }
 
     @Override
@@ -151,13 +147,13 @@ public class SlugcatEntity extends TamableAnimal implements RangedAttackMob {
             @Override
             public boolean canUse() {
                 LivingEntity checkTarget = this.mob.level().getNearestEntity(this.mob.level().getEntitiesOfClass(this.targetType, this.getTargetSearchArea(this.getFollowDistance()), (p_148152_) -> true), this.targetConditions, this.mob, this.mob.getX(), this.mob.getEyeY(), this.mob.getZ());
-                SlugcatEntity sclug = (SlugcatEntity)this.mob;
-                if (checkTarget != null || !(sclug instanceof MonkSlugcatEntity)) {
-                    if (sclug.state == SlugcatState.HUNGRY) {
+                SlugcatEntity baseScug = (SlugcatEntity)this.mob;
+                if (checkTarget != null || !(baseScug instanceof MonkSlugcatEntity)) {
+                    if (baseScug.state == SlugcatState.HUNGRY) {
                         if (checkTarget instanceof SlugcatEntity) {
                             return false;
                         }
-                    } else if (sclug.state == SlugcatState.STARVING) {
+                    } else if (baseScug.state == SlugcatState.STARVING) {
                         if (checkTarget instanceof SlugcatEntity) {
                             return false;
                         }
@@ -219,7 +215,7 @@ public class SlugcatEntity extends TamableAnimal implements RangedAttackMob {
 
     @Override
     public void performRangedAttack(LivingEntity livingEntity, float v) {
-        Arrow entityarrow = new Arrow(this.level(), this, new ItemStack(Items.ARROW), null);
+        SpearProjectileEntity entityarrow = new SpearProjectileEntity(this, this.level());
         double d0 = livingEntity.getY() + livingEntity.getEyeHeight() - 1.1;
         double d1 = livingEntity.getX() - this.getX();
         double d3 = livingEntity.getZ() - this.getZ();
@@ -239,6 +235,10 @@ public class SlugcatEntity extends TamableAnimal implements RangedAttackMob {
 
     protected void dropCustomDeathLoot(ServerLevel serverLevel, DamageSource source, boolean recentlyHitIn) {
         super.dropCustomDeathLoot(serverLevel, source, recentlyHitIn);
+        int random = Mth.nextInt(RandomSource.create(), 0, 4);
+        if (random >=3 ) {
+            this.spawnAtLocation(new ItemStack(ModItems.REBAR_SPEAR.get()));
+        }
         this.spawnAtLocation(new ItemStack(ModItems.SLUGMEAT.get()));
     }
 
@@ -267,7 +267,6 @@ public class SlugcatEntity extends TamableAnimal implements RangedAttackMob {
                     return InteractionResult.sidedSuccess(this.level().isClientSide());
                 } else {
                     InteractionResult interactionresult = super.mobInteract(player, hand);
-                    System.out.println("Consumes Action? - " + !interactionresult.consumesAction());
                     if (!interactionresult.consumesAction() && this.isOwnedBy(player)) {
                         this.setOrderedToSit(!this.isOrderedToSit());
                         this.jumping = false;

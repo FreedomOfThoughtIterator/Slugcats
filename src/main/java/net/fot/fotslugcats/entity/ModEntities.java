@@ -41,6 +41,10 @@ public class ModEntities {
             ENTITY_TYPES.register("hunter", () -> EntityType.Builder.of(HunterSlugcatEntity::new, MobCategory.CREATURE)
                     .sized(0.5f, 1f).build("hunter"));
 
+    public static final Supplier<EntityType<SpearProjectileEntity>> REBAR_SPEAR =
+            ENTITY_TYPES.register("rebar_spear", () -> EntityType.Builder.<SpearProjectileEntity>of(SpearProjectileEntity::new, MobCategory.MISC)
+                    .sized(1f, 0.5f).build("rebar_spear"));
+
 
 
     public static final Supplier<EntityType<Puppet>> ORACLE =

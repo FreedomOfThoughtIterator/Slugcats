@@ -399,6 +399,7 @@ public class ModBlocks {
                     .strength(2, 100)
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.METAL)
+                    
             ),
             true
     );

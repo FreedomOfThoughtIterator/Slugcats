@@ -121,6 +121,7 @@ public class FoTSlugcats {
             EntityRenderers.register(ModEntities.SURVIVOR.get(), SurvivorSlugcatRenderer::new);
             EntityRenderers.register(ModEntities.MONK.get(), MonkSlugcatRenderer::new);
             EntityRenderers.register(ModEntities.HUNTER.get(), HunterSlugcatRenderer::new);
+            EntityRenderers.register(ModEntities.REBAR_SPEAR.get(), SpearProjectileRenderer::new);
 
 
         }

@@ -7,6 +7,7 @@ import net.fot.fotslugcats.entity.ModEntities;
 import net.fot.fotslugcats.item.custom.DataPearlItem;
 import net.fot.fotslugcats.item.custom.KarmaFlowerItem;
 import net.fot.fotslugcats.item.custom.KarmicEssenceItem;
+import net.fot.fotslugcats.item.custom.SpearItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -98,6 +99,10 @@ public class ModItems {
     public static final DeferredItem<Item> SLUP_SPAWN_EGG = ITEMS.register("slup_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.SLUP, 0xffeeff, 0xffeeff,
                     new Item.Properties())
+    );
+
+    public static DeferredItem<Item> REBAR_SPEAR = ITEMS.register("rebar_spear",
+            () -> new SpearItem(new Item.Properties().stacksTo(16))
     );
 
 

@@ -30,6 +30,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.KARMIC_ESSENCE.get());
         basicItem(ModItems.GOLDEN_DISC.get());
         basicItem(ModItems.DATAPEARL.get());
+        basicItem(ModItems.REBAR_SPEAR.get());
 
         basicItem(ModItems.SLUGCAT_SPAWN_EGG.get());
         basicItem(ModItems.SURVIVOR_SPAWN_EGG.get());

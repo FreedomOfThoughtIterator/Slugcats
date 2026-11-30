@@ -6,6 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -25,6 +26,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.SURVIVOR_SPAWN_EGG);
                         output.accept(ModItems.HUNTER_SPAWN_EGG);
                         output.accept(ModItems.VOID_SPAWN_EGG);
+                        output.accept(ModItems.REBAR_SPEAR);
                         output.accept(ModItems.BLUEFRUIT);
                         output.accept(ModItems.BANILLA);
                         output.accept(ModItems.SLUGMEAT);
